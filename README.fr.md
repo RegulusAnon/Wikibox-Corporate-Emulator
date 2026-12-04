@@ -65,14 +65,6 @@ Page d’accueil (détecte la langue du navigateur) : https://regulusanon.github
 - Originaux et fictifs : **Pantheon Industries Corp** (traduit dans les 5 langues), **Aurora Holdings S.A.** et **Nimbus Labs**.
 - Inspirés de franchises (fan-made) : **Arasaka**, **Militech** (*Cyberpunk*) et **Atlas Corporation** (*Call of Duty*).
 
-## 🚀 Publier votre propre copie sur GitHub Pages
-
-1. Créez un dépôt et envoyez tous les fichiers sur la branche `main`.
-2. Allez dans **Settings → Pages** → **Deploy from a branch** → `main` / `(root)` → Save.
-3. Le site sera disponible à `https://VOTRE-UTILISATEUR.github.io/NOM-DU-DEPOT/`.
-
-La page racine redirige vers `pt/`, `en/`, `es/`, `fr/` ou `ru/` selon la langue du navigateur (ou la dernière choisie). Ajoutez `?stay` à l’URL racine pour afficher le sélecteur de langue.
-
 ## 💻 Utilisation locale
 
 Ouvrez `fr/index.html` (ou une autre langue) dans le navigateur, ou lancez un serveur simple :
