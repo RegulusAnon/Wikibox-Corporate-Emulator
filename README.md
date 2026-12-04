@@ -1,5 +1,7 @@
 # Wikibox Corporate Emulator
 
+**🌐 [Português](README.md) · [English](README.en.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)**
+
 > **Powered by Patheon Team**
 
 Editor visual **100% estático** de infoboxes **e páginas wiki completas** de empresas, organizações privadas, corporações, holdings, conglomerados, startups e entidades similares — no estilo clássico das enciclopédias wiki baseadas em MediaWiki.
@@ -7,6 +9,22 @@ Editor visual **100% estático** de infoboxes **e páginas wiki completas** de e
 Sem backend, sem build, sem servidor: só HTML + CSS + JavaScript puro. Roda direto do GitHub Pages ou abrindo um `index.html` no navegador.
 
 🌐 Interface em **Português (BR)**, **English**, **Español**, **Français** e **Русский**.
+
+---
+
+## 🔗 Acesse online
+
+**▶ [Abrir o editor em Português](https://regulusanon.github.io/Wikibox-Corporate-Emulator/pt/)**
+
+| Idioma | Link |
+|---|---|
+| 🇧🇷 Português (BR) | https://regulusanon.github.io/Wikibox-Corporate-Emulator/pt/ |
+| 🇬🇧 English | https://regulusanon.github.io/Wikibox-Corporate-Emulator/en/ |
+| 🇪🇸 Español | https://regulusanon.github.io/Wikibox-Corporate-Emulator/es/ |
+| 🇫🇷 Français | https://regulusanon.github.io/Wikibox-Corporate-Emulator/fr/ |
+| 🇷🇺 Русский | https://regulusanon.github.io/Wikibox-Corporate-Emulator/ru/ |
+
+Página inicial (detecta o idioma do navegador): https://regulusanon.github.io/Wikibox-Corporate-Emulator/
 
 ---
 
@@ -47,7 +65,7 @@ Sem backend, sem build, sem servidor: só HTML + CSS + JavaScript puro. Roda dir
 - Originais e fictícios: **Pantheon Industries Corp** (traduzido nos 5 idiomas), **Aurora Holdings S.A.**, **Nimbus Labs**.
 - Inspirados em franquias (fan-made): **Arasaka**, **Militech** (*Cyberpunk*) e **Atlas Corporation** (*Call of Duty*).
 
-## 🚀 Publicar no GitHub Pages
+## 🚀 Publicar sua própria cópia no GitHub Pages
 
 1. Crie um repositório e envie todos os arquivos para a branch `main`.
 2. Vá em **Settings → Pages** → **Deploy from a branch** → `main` / `(root)` → salvar.
@@ -101,22 +119,14 @@ python3 -m http.server 8000
 
 ---
 
-## 🇬🇧 English
+## 🙏 Créditos
+- Inspirado no espírito do [Wikibox Military Editor](https://github.com/RegulusAnon/wikiboxmileditor).
+- Exportação PNG com [html2canvas](https://html2canvas.hertzen.com/) (MIT), incluída em `assets/vendor/`.
+- Exemplos originais (Pantheon, Aurora, Nimbus): empresas, logos e números fictícios.
+- Modelos inspirados em franquias (Arasaka, Militech, Atlas Corporation) são trabalhos fan-made não oficiais. Os dados do universo ficcional foram adaptados da [Cyberpunk Wiki](https://cyberpunk.fandom.com/) e da [Call of Duty Wiki](https://callofduty.fandom.com/) (Fandom, CC BY-SA). Os emblemas são arte abstrata original, não os logotipos oficiais; todas as marcas pertencem aos seus donos.
 
-**Wikibox Corporate Emulator** is a fully static (HTML + CSS + vanilla JS) visual editor for company infoboxes **and complete wiki-style pages**, available in Portuguese, English, Spanish, French and Russian.
-
-**Highlights:** every company field, including employees, revenue, EBITDA, net income, market cap, net worth and total equity (each with year and trend) · per-row show/hide and custom labels · full simulated encyclopedia page (site header, tabs, table of contents, sections, categories, footer) · one-click article draft generated from the company data · additional boxes (extra infoboxes, notice boxes, pull quotes, captioned images, tables, navboxes) · fully editable footnotes bar (`<ref>`, `{{ref|key}}`, `{{efn}}`, auto-numbering, Notes/References) · exports to PNG, standalone HTML, Wikitext (infobox or full article) and JSON.
-
-**Deploy:** push to `main` → *Settings → Pages* → *Deploy from a branch* → `main` / `(root)`.
-
-## 🙏 Credits
-- Inspired by the spirit of the [Wikibox Military Editor](https://github.com/RegulusAnon/wikiboxmileditor).
-- PNG export by [html2canvas](https://html2canvas.hertzen.com/) (MIT), bundled in `assets/vendor/`.
-- Original examples (Pantheon, Aurora, Nimbus): companies, logos and figures are fictional.
-- Franchise-inspired templates (Arasaka, Militech, Atlas Corporation) are unofficial fan-made works. In-universe data was adapted from the [Cyberpunk Wiki](https://cyberpunk.fandom.com/) and the [Call of Duty Wiki](https://callofduty.fandom.com/) (Fandom, CC BY-SA). The emblems are original abstract artwork, not the official logos; all trademarks belong to their respective owners.
-
-## 📄 License
-MIT — see [LICENSE](LICENSE).
+## 📄 Licença
+MIT — veja [LICENSE](LICENSE).
 
 ---
 
