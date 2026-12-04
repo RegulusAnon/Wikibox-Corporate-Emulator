@@ -310,14 +310,14 @@
       urlIn.value = /^data:/.test(img.src) ? '' : (img.src || '');
       urlIn.placeholder = /^data:/.test(img.src) ? '(' + T.imgUpload.toLowerCase() + ')' : 'https://…';
     }
-    urlIn.addEventListener('input', function () { img.src = urlIn.value.trim(); drawThumb(); changed(); });
+    urlIn.addEventListener('input', function () { img.src = urlIn.value.trim(); delete img.logoCfg; drawThumb(); changed(); });
     fileIn.addEventListener('change', function () {
       var f = fileIn.files && fileIn.files[0];
       if (!f) return;
       if (f.size > 1.5 * 1024 * 1024) toast(T.imgTooBig, 4000);
       var rd = new FileReader();
       rd.onload = function () {
-        img.src = rd.result;
+        img.src = rd.result; delete img.logoCfg;
         if (!img.file) { img.file = f.name; fileNameIn.value = f.name; }
         drawThumb(); changed();
       };
@@ -335,9 +335,21 @@
         thumb,
         h('div', { class: 'img-fields' },
           field(T.imgUrl, urlIn),
-          h('div', { class: 'inline' },
+          h('div', { class: 'inline wrap-tight' },
             h('button', { type: 'button', class: 'btn small', onclick: function () { fileIn.click(); } }, '⬆ ' + T.imgUpload),
-            h('button', { type: 'button', class: 'btn small danger', onclick: function () { img.src = ''; drawThumb(); changed(); } }, T.imgRemove),
+            h('button', { type: 'button', class: 'btn small accent', onclick: function () {
+              window.WCE_LOGO.open({
+                T: T.logo, cfg: img.logoCfg, name: R.plain(state.tradeName) || R.plain(state.name),
+                onApply: function (url, cfg, w, file) {
+                  img.src = url; img.logoCfg = cfg;
+                  if (!img.file || /-logo\.svg$/.test(img.file)) { img.file = file; fileNameIn.value = file; }
+                  if (!img.alt) img.alt = cfg.name;
+                  setW(Math.min(260, Math.max(90, Math.round(w * (cfg.layout === 'stacked' || cfg.layout === 'emblem' ? 1 : 0.75)))));
+                  drawThumb(); changed(); toast(T.logo.applied);
+                }
+              });
+            } }, '✦ ' + (img.logoCfg ? T.logo.edit : T.logo.open)),
+            h('button', { type: 'button', class: 'btn small danger', onclick: function () { img.src = ''; delete img.logoCfg; drawThumb(); changed(); } }, T.imgRemove),
             fileIn))),
       field(T.imgWidth, h('div', { class: 'inline' }, range, num)),
       h('div', { class: 'row2' }, field(T.imgAlt, inp(img, 'alt', '')), field(T.imgFile, fileNameIn)),

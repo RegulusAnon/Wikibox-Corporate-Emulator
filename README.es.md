@@ -45,6 +45,11 @@ Página de inicio (detecta el idioma del navegador): https://regulusanon.github.
 - **Generar página a partir de los datos** crea un borrador del artículo (introducción, Historia, Actividades, Dirección, Finanzas con tabla de cifras, Estructura corporativa, caja de navegación y categorías) en el idioma de la ficha.
 - El texto admite párrafos, listas (`*`, `#`), enlaces internos y externos, negrita y cursiva.
 
+### Creador de logos
+- Herramienta integrada para diseñar el logo de la empresa en SVG: 20 símbolos originales o monograma, 8 formas (círculo, hexágono, escudo…) rellenas o en contorno, nombre y eslogan con 10 fuentes, negrita, mayúsculas y espaciado, colores libres y 4 disposiciones.
+- Botón **Sorpréndeme**, vista previa sobre fondo claro y oscuro, descarga en **SVG** o **PNG** y uso directo en la ficha (el logo se puede volver a abrir y editar).
+- Funciona en cualquier campo de imagen: logo principal, fichas adicionales e imágenes con pie.
+
 ### Cajas adicionales
 - **Ficha adicional** (título, colores, imagen, filas y encabezados), **caja de aviso** (6 estilos), **cita destacada**, **imagen con pie**, **tabla** (estilo wikitable) y **caja de navegación**.
 - Cada caja puede ir en la introducción, en cualquier sección o al final del artículo.
@@ -88,6 +93,7 @@ python3 -m http.server 8000
 │   │   ├── i18n/              # pt.js, en.js, es.js, fr.js, ru.js
 │   │   ├── infobox.js         # ficha, notas al pie, wikitexto de la ficha
 │   │   ├── page.js            # página, cajas, wikitexto del artículo, generador
+│   │   ├── logo.js          # creador de logos
 │   │   ├── presets.js         # ejemplos
 │   │   └── app.js             # lógica del editor
 │   ├── vendor/html2canvas.min.js   # exportación PNG (MIT, incluida localmente)

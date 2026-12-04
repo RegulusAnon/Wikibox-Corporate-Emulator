@@ -45,6 +45,11 @@ Home page (detects your browser language): https://regulusanon.github.io/Wikibox
 - **Generate page from company data** writes a draft article (introduction, History, Operations, Leadership, Finances with a figures table, Corporate structure, navigation box and categories) in the box language.
 - Text supports paragraphs, lists (`*`, `#`), internal/external links, bold and italics.
 
+### Logo maker
+- Built-in tool to design the company logo as SVG: 20 original symbols or a monogram, 8 shapes (circle, hexagon, shield…) filled or outlined, name and tagline with 10 fonts, bold, uppercase and letter spacing, free colors and 4 layouts.
+- **Surprise me** button, preview on light and dark backgrounds, **SVG** or **PNG** download, and one-click use in the infobox (the logo can be reopened and edited later).
+- Works in every image field: main logo, additional infoboxes and captioned images.
+
 ### Additional boxes
 - **Extra infobox** (title, colors, image, rows and headers), **notice box** (6 styles), **pull quote**, **captioned image**, **table** (wikitable style) and **navigation box**.
 - Each box can go in the introduction, in any section or at the bottom of the article.
@@ -88,6 +93,7 @@ python3 -m http.server 8000
 │   │   ├── i18n/              # pt.js, en.js, es.js, fr.js, ru.js
 │   │   ├── infobox.js         # infobox, footnotes, infobox wikitext
 │   │   ├── page.js            # page, boxes, article wikitext, generator
+│   │   ├── logo.js          # logo maker
 │   │   ├── presets.js         # examples
 │   │   └── app.js             # editor logic
 │   ├── vendor/html2canvas.min.js   # PNG export (MIT, bundled locally)

@@ -45,6 +45,11 @@ Page d’accueil (détecte la langue du navigateur) : https://regulusanon.github
 - **Générer la page à partir des données** rédige un brouillon d’article (introduction, Histoire, Activités, Direction, Données financières avec tableau de chiffres, Structure du groupe, boîte de navigation et catégories) dans la langue de l’infobox.
 - Le texte accepte paragraphes, listes (`*`, `#`), liens internes et externes, gras et italique.
 
+### Créateur de logos
+- Outil intégré pour dessiner le logo de l’entreprise en SVG : 20 symboles originaux ou un monogramme, 8 formes (cercle, hexagone, écusson…) pleines ou en contour, nom et slogan avec 10 polices, gras, majuscules et espacement, couleurs libres et 4 dispositions.
+- Bouton **Surprenez-moi**, aperçu sur fond clair et sombre, téléchargement **SVG** ou **PNG** et utilisation directe dans l’infobox (le logo peut être rouvert et modifié).
+- Disponible dans tous les champs d’image : logo principal, infobox supplémentaires et images légendées.
+
 ### Boîtes supplémentaires
 - **Infobox supplémentaire** (titre, couleurs, image, lignes et en-têtes), **bandeau** (6 styles), **citation mise en avant**, **image légendée**, **tableau** (style wikitable) et **boîte de navigation**.
 - Chaque boîte peut être placée dans l’introduction, dans n’importe quelle section ou en bas de l’article.
@@ -88,6 +93,7 @@ python3 -m http.server 8000
 │   │   ├── i18n/              # pt.js, en.js, es.js, fr.js, ru.js
 │   │   ├── infobox.js         # infobox, notes, wikicode de l’infobox
 │   │   ├── page.js            # page, boîtes, wikicode de l’article, générateur
+│   │   ├── logo.js          # créateur de logos
 │   │   ├── presets.js         # exemples
 │   │   └── app.js             # logique de l’éditeur
 │   ├── vendor/html2canvas.min.js   # export PNG (MIT, inclus localement)
