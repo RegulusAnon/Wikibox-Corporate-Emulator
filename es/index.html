@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-ui-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wikibox Corporate Emulator — Editor de fichas y páginas wiki de empresas</title>
+  <meta name="description" content="Editor visual estático de fichas y páginas wiki de empresas. Exporta a PNG, HTML, wikitexto y JSON. Powered by Patheon Team.">
+  <meta name="theme-color" content="#151b26">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="pt-BR" href="../pt/">
+  <link rel="alternate" hreflang="en" href="../en/">
+  <link rel="alternate" hreflang="es" href="../es/">
+  <link rel="alternate" hreflang="fr" href="../fr/">
+  <link rel="alternate" hreflang="ru" href="../ru/">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <link rel="stylesheet" href="../assets/css/infobox.css">
+  <link rel="stylesheet" href="../assets/css/page.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="../assets/img/favicon.svg" alt="">
+      <div class="brand-text">
+        <span class="brand-name" data-t="appName">Wikibox Corporate Emulator</span>
+        <span class="brand-tag" data-t="tagline"></span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <select id="examples" class="btn hide-mobile" data-t-title="examples"></select>
+      <button type="button" id="btn-new" class="btn hide-mobile" data-t="newBlank">New</button>
+      <button type="button" id="btn-save" class="btn" data-t="saveLoad">Save / Load</button>
+      <button type="button" id="btn-mobile" class="btn mobile-only">Preview</button>
+      <nav class="lang-switch" id="lang-switch" aria-label="Language"></nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="pane-form" aria-label="Editor">
+      <div class="etabs" role="tablist">
+        <button type="button" class="etab" role="tab" data-etab="company" data-t="editorTabs.company">Company</button>
+        <button type="button" class="etab" role="tab" data-etab="page" data-t="editorTabs.page">Page</button>
+        <button type="button" class="etab" role="tab" data-etab="boxes" data-t="editorTabs.boxes">Boxes</button>
+        <button type="button" class="etab" role="tab" data-etab="notes" data-t="editorTabs.notes">Footnotes</button>
+      </div>
+      <div id="form"></div>
+    </section>
+
+    <section class="pane-preview" aria-label="Preview">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" id="tab-preview" aria-controls="panel-preview" data-t="tabPreview">Preview</button>
+        <button type="button" class="tab" role="tab" id="tab-wikitext" aria-controls="panel-wikitext" data-t="tabWikitext">Wikitext</button>
+        <button type="button" class="tab" role="tab" id="tab-json" aria-controls="panel-json" data-t="tabJson">JSON</button>
+        <div class="tab-tools" id="preview-tools">
+          <div class="seg" role="group">
+            <button type="button" id="view-box" data-t="viewBox">Infobox</button>
+            <button type="button" id="view-page" data-t="viewPage">Full page</button>
+          </div>
+          <div class="seg" role="group" data-t-title="theme">
+            <button type="button" id="theme-light" data-t="themeLight">Light</button>
+            <button type="button" id="theme-dark" data-t="themeDark">Dark</button>
+          </div>
+          <label class="tool-lbl hide-mobile"><span data-t="zoom">Zoom</span>
+            <select id="zoom"><option value="75">75%</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option></select>
+          </label>
+          <span class="sep hide-mobile"></span>
+          <label class="tool-lbl"><span data-t="scale">Scale</span>
+            <select id="scale"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select>
+          </label>
+          <button type="button" id="btn-png" class="btn primary small">⬇ <span data-t="exportPng">PNG</span></button>
+          <button type="button" id="btn-html" class="btn small">⬇ <span data-t="exportHtml">HTML</span></button>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+        <div class="stage-frame" id="stage-frame">
+          <div id="stage" class="wce-stage"></div>
+        </div>
+      </div>
+
+      <div class="panel code-panel" id="panel-wikitext" role="tabpanel" aria-labelledby="tab-wikitext">
+        <div class="code-tools">
+          <label class="tool-lbl"><span data-t="wtFlavor">Template</span> <select id="flavor"></select></label>
+          <button type="button" class="btn small" id="wt-copy" data-t="copy">Copy</button>
+          <button type="button" class="btn small" id="wt-download" data-t="download">Download</button>
+        </div>
+        <textarea id="wikitext" class="code-area" readonly spellcheck="false" aria-label="Wikitext"></textarea>
+        <div class="note" data-t="wtNote"></div>
+      </div>
+
+      <div class="panel code-panel" id="panel-json" role="tabpanel" aria-labelledby="tab-json">
+        <div class="code-tools">
+          <button type="button" class="btn small primary" id="json-apply" data-t="applyJson">Apply JSON</button>
+          <button type="button" class="btn small" id="json-copy" data-t="copy">Copy</button>
+          <button type="button" class="btn small" id="json-download" data-t="exportJson">Export JSON</button>
+          <button type="button" class="btn small" id="json-import" data-t="importJson">Import JSON…</button>
+        </div>
+        <textarea id="json" class="code-area" spellcheck="false" aria-label="JSON"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-save" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <h2 id="dlg-title" data-t="saveTitle">Save &amp; load</h2>
+      <button type="button" class="icon-btn" id="dlg-close" data-t-title="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="note" data-t="saveIntro"></div>
+      <div class="f">
+        <label for="slot-name" data-t="slotName">Configuration name</label>
+        <div class="inline">
+          <input type="text" id="slot-name">
+          <button type="button" class="btn primary" id="slot-save" data-t="save">Save</button>
+        </div>
+      </div>
+      <div class="slot-list" id="slot-list"></div>
+      <div class="inline">
+        <button type="button" class="btn small" id="dlg-export" data-t="exportJson">Export JSON</button>
+        <button type="button" class="btn small" id="dlg-import" data-t="importJson">Import JSON…</button>
+      </div>
+    </div>
+  </dialog>
+
+  <input type="file" id="json-file" accept=".json,application/json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:20px">JavaScript is required.</p></noscript>
+
+  <script src="../assets/vendor/html2canvas.min.js"></script>
+  <script src="../assets/js/i18n/en.js"></script>
+  <script src="../assets/js/i18n/pt.js"></script>
+  <script src="../assets/js/i18n/es.js"></script>
+  <script src="../assets/js/i18n/fr.js"></script>
+  <script src="../assets/js/i18n/ru.js"></script>
+  <script src="../assets/js/infobox.js"></script>
+  <script src="../assets/js/page.js"></script>
+  <script src="../assets/js/presets.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>

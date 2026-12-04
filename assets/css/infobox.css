@@ -1,0 +1,128 @@
+/*!
+ * Wikibox Corporate Emulator — infobox emulation styles
+ * Recreates the look of classic MediaWiki-style company infoboxes.
+ * Powered by Patheon Team
+ */
+
+/* ---------- Stage (simulated article page) ---------- */
+.wce-stage {
+  container-type: inline-size;
+  container-name: stage;
+  background: #fff;
+  color: #202122;
+  font-family: sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 24px 28px 32px;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.wce-stage::after { content: ""; display: table; clear: both; }
+.wce-stage.is-bare { display: flex; justify-content: center; align-items: flex-start; padding-top: 32px; }
+.wce-stage.is-bare .ib { float: none; margin: 0; }
+
+/* ---------- The infobox ---------- */
+.ib {
+  border: 1px solid #a2a9b1;
+  border-spacing: 3px;
+  background-color: #f8f9fa;
+  color: #202122;
+  margin: 0.5em 0 0.5em 1em;
+  padding: 0.2em;
+  float: right;
+  clear: right;
+  font-size: 88%;
+  line-height: 1.5em;
+  width: 22em;
+  box-sizing: content-box;
+  font-family: sans-serif;
+  border-collapse: separate;
+  text-align: left;
+}
+.ib.ib-float-left { float: left; clear: left; margin: 0.5em 1em 0.5em 0; }
+.ib.ib-float-none { float: none; clear: both; margin: 0.5em auto; }
+
+.ib th,
+.ib td { vertical-align: top; text-align: left; padding: 1px; }
+
+.ib .ib-above {
+  font-size: 125%;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.2em;
+  line-height: 1.25em;
+}
+.ib .ib-subheader { text-align: center; }
+.ib .ib-subheader .ib-roman { font-size: 100%; }
+
+.ib .ib-image { text-align: center; padding: 0.2em 0; }
+.ib .ib-image img { max-width: 100%; height: auto; vertical-align: middle; border: 0; }
+.ib .ib-imgwrap { display: inline-block; max-width: 100%; }
+.ib .ib-caption { text-align: center; padding-top: 0.15em; }
+
+.ib .ib-label {
+  font-weight: bold;
+  padding-right: 0.65em;
+  line-height: 1.5em;
+}
+.ib .ib-data { line-height: 1.5em; }
+.ib .ib-header { text-align: center; font-weight: bold; padding: 0.1em 0.2em; }
+.ib .ib-full { text-align: center; }
+.ib .ib-empty { height: 6em; }
+
+.ib .plainlist ul { list-style: none; margin: 0; padding: 0; line-height: inherit; }
+.ib .plainlist li { margin: 0; padding: 0; }
+
+.ib a { color: #3366cc; text-decoration: none; background: none; }
+.ib a:hover { text-decoration: underline; }
+.ib .ib-trend { vertical-align: baseline; border: 0; display: inline; }
+.ib .ib-age { white-space: nowrap; }
+
+/* ---------- Article context mock ---------- */
+.mock-title {
+  font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+  font-size: 1.8em;
+  font-weight: normal;
+  line-height: 1.375;
+  margin: 0 0 0.25em;
+  padding: 0;
+  border-bottom: 1px solid #a2a9b1;
+}
+.mock-h2 {
+  font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+  font-size: 1.5em;
+  font-weight: normal;
+  line-height: 1.375;
+  margin: 1em 0 0.25em;
+  border-bottom: 1px solid #a2a9b1;
+  overflow: hidden;
+}
+.mock-sub { font-size: 12.5px; color: #54595d; margin: 0 0 1em; }
+.wce-stage p { margin: 0.5em 0; }
+.mock-p { color: #202122; }
+.mock-p a { color: #3366cc; text-decoration: none; }
+
+/* ---------- Night theme ---------- */
+.wce-stage.night { background: #101418; color: #eaecf0; }
+.wce-stage.night .ib { background-color: #202122; border-color: #54595d; color: #eaecf0; }
+.wce-stage.night .ib a,
+.wce-stage.night .mock-p a { color: #88a3e8; }
+.wce-stage.night .mock-title,
+.wce-stage.night .mock-h2 { border-color: #54595d; }
+.wce-stage.night .mock-sub { color: #a2a9b1; }
+.wce-stage.night .mock-p { color: #eaecf0; }
+.wce-stage.night .ib .ib-header { color: #202122; }
+
+/* ---------- Mobile-like behaviour (narrow stage) ---------- */
+@container stage (max-width: 520px) {
+  .ib,
+  .ib.ib-float-left,
+  .ib.ib-float-none {
+    float: none !important;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0 0 1em 0 !important;
+    box-sizing: border-box;
+  }
+}
+.wce-stage.night .ib .ib-above[style*="background"] { color: #202122; }

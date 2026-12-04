@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wikibox Corporate Emulator</title>
+  <meta name="description" content="Editor visual estático de infoboxes de empresas e organizações / Static visual editor for company infoboxes. Powered by Patheon Team.">
+  <meta name="theme-color" content="#151b26">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      if (/[?&]stay\b/.test(location.search)) return;
+      var saved = null;
+      try { saved = localStorage.getItem('wce.lang'); } catch (e) {}
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      var code = (nav.split('-')[0] || 'en').toLowerCase();
+      var lang = saved || (['pt', 'en', 'es', 'fr', 'ru'].indexOf(code) >= 0 ? code : 'en');
+      location.replace(lang + '/');
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #151b26; color: #e9edf3;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main { text-align: center; padding: 32px; }
+    img { width: 64px; height: 64px; }
+    h1 { font-size: 24px; margin: 16px 0 4px; }
+    p { color: #9aa6b8; margin: 0 0 24px; }
+    .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    a { display: inline-block; padding: 10px 20px; border-radius: 8px; background: #2b5bd7; color: #fff;
+      text-decoration: none; font-weight: 600; }
+    a.alt { background: #232b3a; border: 1px solid #343e50; }
+    small { display: block; margin-top: 28px; color: #6f7b8e; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="assets/img/favicon.svg" alt="">
+    <h1>Wikibox Corporate Emulator</h1>
+    <p>Infobox &amp; wiki page editor · Editor de infoboxes e páginas wiki · Editor de fichas · Éditeur d’infobox · Редактор карточек</p>
+    <div class="langs">
+      <a href="pt/" hreflang="pt-BR">Português</a>
+      <a href="en/" hreflang="en" class="alt">English</a>
+      <a href="es/" hreflang="es" class="alt">Español</a>
+      <a href="fr/" hreflang="fr" class="alt">Français</a>
+      <a href="ru/" hreflang="ru" class="alt">Русский</a>
+    </div>
+    <small>Powered by Patheon Team</small>
+  </main>
+</body>
+</html>
