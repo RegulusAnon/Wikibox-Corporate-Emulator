@@ -45,6 +45,11 @@ Página inicial (detecta o idioma do navegador): https://regulusanon.github.io/W
 - **Gerar página a partir dos dados**: cria um rascunho de artigo (introdução, História, Atividades, Liderança, Finanças com tabela de indicadores, Estrutura corporativa, caixa de navegação e categorias) no idioma da caixa.
 - Texto com parágrafos, listas (`*`, `#`), links internos/externos, negrito e itálico.
 
+### Criador de logos
+- Ferramenta integrada para criar a logo da empresa em SVG: 20 símbolos originais ou monograma, 8 formas (círculo, hexágono, escudo…) preenchidas ou em contorno, nome e slogan com 10 fontes, negrito, maiúsculas e espaçamento, cores livres e 4 layouts.
+- Botão **Surpreenda-me**, prévia em fundo claro e escuro, download em **SVG** ou **PNG** e aplicação direta na infobox (a logo pode ser reaberta e editada depois).
+- Funciona em qualquer campo de imagem: logo principal, infoboxes adicionais e imagens com legenda.
+
 ### Caixas adicionais
 - **Infobox adicional** (título, cores, imagem, linhas e cabeçalhos), **caixa de aviso** (6 estilos), **citação em destaque**, **imagem com legenda**, **tabela** (estilo wikitable) e **caixa de navegação**.
 - Cada caixa pode ser colocada na introdução, em qualquer seção ou no fim do artigo.
@@ -88,6 +93,7 @@ python3 -m http.server 8000
 │   │   ├── i18n/              # pt.js, en.js, es.js, fr.js, ru.js
 │   │   ├── infobox.js         # infobox, notas de rodapé, wikitext da infobox
 │   │   ├── page.js            # página, caixas, wikitext do artigo, gerador
+│   │   ├── logo.js          # logo maker
 │   │   ├── presets.js         # exemplos
 │   │   └── app.js             # lógica do editor
 │   ├── vendor/html2canvas.min.js   # exportação PNG (MIT, incluída localmente)
