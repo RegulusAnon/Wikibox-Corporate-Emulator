@@ -65,14 +65,6 @@ Home page (detects your browser language): https://regulusanon.github.io/Wikibox
 - Original and fictional: **Pantheon Industries Corp** (translated into all 5 languages), **Aurora Holdings S.A.**, **Nimbus Labs**.
 - Franchise-inspired (fan-made): **Arasaka**, **Militech** (*Cyberpunk*) and **Atlas Corporation** (*Call of Duty*).
 
-## 🚀 Publish your own copy on GitHub Pages
-
-1. Create a repository and push all files to the `main` branch.
-2. Go to **Settings → Pages** → **Deploy from a branch** → `main` / `(root)` → Save.
-3. The site will be at `https://YOUR-USER.github.io/REPO-NAME/`.
-
-The root page redirects to `pt/`, `en/`, `es/`, `fr/` or `ru/` based on the browser language (or the last one you picked). Add `?stay` to the root URL to see the language picker.
-
 ## 💻 Run locally
 
 Open `en/index.html` (or another language) in your browser, or start a simple server:
